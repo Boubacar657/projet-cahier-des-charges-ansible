@@ -1,0 +1,23 @@
+server {
+    listen {{ nginx_port }};
+    server_name {{ nginx_server_name | lower }};
+
+    access_log {{ nginx_access_log }};
+
+    root {{ nginx_document_root }};
+    index index.html;
+
+    {% if nginx_enable_logging %}
+    error_log {{ nginx_error_log }};
+    {% endif %}
+
+    location / {
+        try_files $uri $uri/ =404;
+    }
+
+    {% for path in nginx_http_paths %}
+    location {{ path }} {
+        return 200 "Chemin {{ path }} accessible";
+    }
+    {% endfor %}
+}

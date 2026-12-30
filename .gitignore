@@ -1,0 +1,20 @@
+# Fichiers temporaires
+*.retry
+*.log
+*.tmp
+*.swp
+*~
+
+# Fichiers secrets Ansible
+*.vault
+vault_pass.txt
+secrets.yml
+
+# Clés privées SSH
+id_rsa
+id_ed25519
+*.pem
+
+# Fichiers Python temporaires
+__pycache__/
+*.pyc

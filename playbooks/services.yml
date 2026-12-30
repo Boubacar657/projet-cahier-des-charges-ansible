@@ -1,0 +1,67 @@
+---
+- name: Lot 3 - Installation et configuration des services
+  hosts: managed
+  become: true
+  gather_facts: true
+
+  vars:
+    paquets:
+      - nginx
+      - cron
+      - rsyslog
+
+    services:
+      - nginx
+      - cron
+      - rsyslog
+
+    repertoire_demo: /opt/evaluation-ansible
+    fichier_demo: /opt/evaluation-ansible/demo.txt
+
+  tasks:
+
+    - name: Afficher le système d'exploitation
+      ansible.builtin.debug:
+        msg: "Système détecté : {{ ansible_facts.distribution }}"
+
+    - name: Installer les paquets sur Ubuntu ou Debian
+      ansible.builtin.apt:
+        name: "{{ item }}"
+        state: present
+        update_cache: true
+      loop: "{{ paquets }}"
+      when: ansible_facts.os_family == "Debian"
+
+    - name: Démarrer et activer les services
+      ansible.builtin.service:
+        name: "{{ item }}"
+        state: started
+        enabled: true
+      loop: "{{ services }}"
+
+    - name: Créer le répertoire de démonstration
+      ansible.builtin.file:
+        path: "{{ repertoire_demo }}"
+        state: directory
+        owner: root
+        group: root
+        mode: '0755'
+
+    - name: Créer le fichier de démonstration
+      ansible.builtin.copy:
+        dest: "{{ fichier_demo }}"
+        content: |
+          Démonstration du Lot 3 Ansible
+          Installation des services automatisée.
+          Serveur : {{ inventory_hostname }}
+        owner: root
+        group: root
+        mode: '0644'
+
+    - name: Afficher une information système
+      ansible.builtin.debug:
+        msg:
+          - "Serveur : {{ inventory_hostname }}"
+          - "Distribution : {{ ansible_facts.distribution }}"
+          - "Version : {{ ansible_facts.distribution_version }}"
+          - "Architecture : {{ ansible_facts.architecture }}"

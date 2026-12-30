@@ -1,0 +1,15 @@
+---
+nginx_port: 8080
+nginx_server_name: "Entreprise.local"
+
+nginx_access_log: "/var/log/nginx/evaluation_access.log"
+nginx_error_log: "/var/log/nginx/evaluation_error.log"
+
+nginx_document_root: "/var/www/evaluation"
+
+nginx_enable_logging: true
+
+nginx_http_paths:
+  - "/presentation"
+  - "/services"
+  - "/contact"
