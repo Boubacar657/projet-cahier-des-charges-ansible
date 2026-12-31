@@ -1,0 +1,19 @@
+
+---
+- name: Installation de plusieurs paquets et gestion d'un service
+  hosts: {{ cible }}
+  become: true
+  gather_facts: true
+
+  tasks:
+    - name: Installer les paquets demandés
+      ansible.builtin.apt:
+        name: {{ paquets_multiples | tojson }}
+        state: present
+        update_cache: true
+
+    - name: Gérer le service choisi
+      ansible.builtin.service:
+        name: "{{ service }}"
+        state: "{{ etat_service }}"
+        enabled: {{ activer_demarrage | tojson }}

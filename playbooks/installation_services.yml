@@ -1,0 +1,19 @@
+
+---
+- name: Installation de plusieurs paquets et gestion d'un service
+  hosts: managed
+  become: true
+  gather_facts: true
+
+  tasks:
+    - name: Installer les paquets demandés
+      ansible.builtin.apt:
+        name: ["nginx", "cron", "rsyslog"]
+        state: present
+        update_cache: true
+
+    - name: Gérer le service choisi
+      ansible.builtin.service:
+        name: "cron"
+        state: "started"
+        enabled: true

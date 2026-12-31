@@ -1,0 +1,13 @@
+
+{
+  "cible": "managed",
+  "paquet_unique": "curl",
+  "paquets_multiples": [
+    "nginx",
+    "cron",
+    "rsyslog"
+  ],
+  "service": "cron",
+  "etat_service": "started",
+  "activer_demarrage": true
+}

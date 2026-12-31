@@ -1,0 +1,13 @@
+
+---
+- name: Installation automatique d'un paquet
+  hosts: managed
+  become: true
+  gather_facts: true
+
+  tasks:
+    - name: Installer le paquet demandé
+      ansible.builtin.apt:
+        name: "curl"
+        state: present
+        update_cache: true

@@ -1,0 +1,13 @@
+
+---
+- name: Installation automatique d'un paquet
+  hosts: {{ cible }}
+  become: true
+  gather_facts: true
+
+  tasks:
+    - name: Installer le paquet demandé
+      ansible.builtin.apt:
+        name: "{{ paquet_unique }}"
+        state: present
+        update_cache: true
